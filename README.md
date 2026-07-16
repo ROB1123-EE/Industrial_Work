@@ -1,233 +1,435 @@
-# 🚀 Software Development Life Cycle (SDLC)
+# 📐 Project Planning & Design Guide
 
-> A complete, visual guide to the 7 phases every software project goes through — from the first client meeting to long-term maintenance.
+> A visual reference covering **Project Planning**, **Database Design**, **UI/UX Design**, **Figma**, **Wireframing**, and **Software Architecture (MVC)**.
 
-![Status](https://img.shields.io/badge/Topic-SDLC-blue)
-![Phases](https://img.shields.io/badge/Phases-7-success)
+![Topic](https://img.shields.io/badge/Topic-Planning%20%26%20Design-blue)
+![Sections](https://img.shields.io/badge/Sections-6-success)
 ![Docs](https://img.shields.io/badge/Type-Documentation-orange)
-
----
-
-## 📌 Overview
-
-The **Software Development Life Cycle (SDLC)** is the structured process a software team follows to plan, build, test, and deliver a product. It ensures that every project moves logically from an idea to a fully working, maintained application.
-
-```mermaid
-flowchart LR
-    A[1️⃣ Requirement<br/>Analysis] --> B[2️⃣ Planning]
-    B --> C[3️⃣ System<br/>Design]
-    C --> D[4️⃣ Development]
-    D --> E[5️⃣ Testing]
-    E --> F[6️⃣ Deployment]
-    F --> G[7️⃣ Maintenance]
-    G -.feedback loop.-> A
-
-    style A fill:#4f8ef7,color:#fff
-    style B fill:#4f8ef7,color:#fff
-    style C fill:#4f8ef7,color:#fff
-    style D fill:#4f8ef7,color:#fff
-    style E fill:#4f8ef7,color:#fff
-    style F fill:#4f8ef7,color:#fff
-    style G fill:#4f8ef7,color:#fff
-```
 
 ---
 
 ## 📑 Table of Contents
 
-1. [Requirement Analysis](#1️⃣-requirement-analysis)
-2. [Planning](#2️⃣-planning)
-3. [System Design](#3️⃣-system-design)
-4. [Development](#4️⃣-development)
-5. [Testing](#5️⃣-testing)
-6. [Deployment](#6️⃣-deployment)
-7. [Maintenance](#7️⃣-maintenance)
+1. [Project Planning](#1️⃣-project-planning)
+2. [Database Design](#2️⃣-database-design)
+3. [UI / UX Design](#3️⃣-ui--ux-design)
+4. [Figma](#4️⃣-figma)
+5. [Wireframing](#5️⃣-wireframing)
+6. [Software Architecture (MVC)](#6️⃣-software-architecture-mvc)
 
 ---
 
-## 1️⃣ Requirement Analysis
+## 1️⃣ Project Planning
 
-Every software project starts with a meeting between the **client** and the company's **analysis team**. The client explains the project goals, required features, target users, and business needs. The **Business Analyst** collects this information and prepares the **Software Requirement Specification (SRS)** document.
+**Project Planning** is the process of defining how a software project will be completed successfully *before any coding begins*. It identifies the objectives, scope, schedule, resources, budget, team responsibilities, and technologies.
 
 ```mermaid
 flowchart TD
-    R[Requirement Analysis] --> R1[Business Requirements]
-    R --> R2[User Requirements]
-    R --> R3[Functional Requirements]
-    R --> R4[Non-Functional Requirements]
-    R --> R5[System Requirements]
+    P[Project Planning] --> P1[What will be built?<br/>Scope & Features]
+    P --> P2[Who will build it?<br/>Team Structure]
+    P --> P3[How long will it take?<br/>Timeline]
+    P --> P4[Which technology<br/>will be used?]
+```
+
+### 🎯 What Will Be Built? (Scope)
+
+**Example: Student Management System**
+- Student registration
+- Login system
+- Dashboard
+- Student list
+- Add / Edit / Delete student
+- Reports
+
+### 👥 Who Will Build It? (Team Structure)
+
+```mermaid
+flowchart TD
+    PM[👔 Project Manager] --> BA[📋 Business Analyst]
+    PM --> UX[🎨 UI/UX Designer]
+    PM --> FE[🖥️ Frontend Developer]
+    PM --> BE[⚙️ Backend Developer]
+    PM --> DBE[🗄️ Database Engineer]
+    PM --> QA[🧪 QA Engineer]
+    PM --> DO[🚀 DevOps Engineer]
+```
+
+| Role | Responsibilities |
+|---|---|
+| 👔 **Project Manager** | Plans, organizes, and manages the project; creates schedules, assigns tasks, monitors progress, manages risks, communicates with stakeholders |
+| 📋 **Business Analyst** | Collects, analyzes, and documents client requirements; bridges the client and dev team |
+| 🎨 **UI/UX Designer** | Designs the interface and user experience; creates wireframes, prototypes, and visual designs |
+| 🖥️ **Frontend Developer** | Builds the client-side interface (HTML, CSS, JS, frameworks); ensures responsiveness and usability |
+| ⚙️ **Backend Developer** | Builds server-side logic, APIs, database integration, authentication, and security |
+| 🗄️ **Database Engineer** | Designs and manages the database structure, relationships, and performance |
+| 🧪 **QA Engineer** | Tests the software, identifies bugs, ensures quality before deployment |
+| 🚀 **DevOps Engineer** | Manages deployment, infrastructure, CI/CD pipelines, monitoring, and maintenance |
+
+### ⏱️ How Long Will It Take? (Timeline)
+
+```mermaid
+gantt
+    title Example Project Timeline
+    dateFormat  X
+    axisFormat %s
+    section Phases
+    Requirement Analysis   :a1, 0, 7d
+    Planning                :a2, after a1, 3d
+    UI/UX Design            :a3, after a2, 7d
+    Development              :a4, after a3, 28d
+    Testing                  :a5, after a4, 7d
+    Deployment                :a6, after a5, 2d
+```
+
+| Phase | Duration | Description |
+|---|---|---|
+| 🔍 **Requirement Analysis** | ~1 week | Gather, analyze, and document client requirements |
+| 🗂️ **Planning** | ~3 days | Schedule, resources, responsibilities, cost, risk, and tech stack |
+| 🎨 **UI/UX Design** | ~1 week | Wireframes, prototypes, and interface design |
+| 💻 **Development** | ~4 weeks | Build frontend, backend, database integration, and APIs |
+| 🧪 **Testing** | ~1 week | Functional, integration, performance, and usability testing |
+| 🚀 **Deployment** | ~2 days | Deploy, configure, and monitor the production release |
+
+### 🧰 Which Technology Will Be Used?
+
+| Layer | Options |
+|---|---|
+| **Frontend** | HTML, CSS, JavaScript, React |
+| **Backend** | Laravel, Node.js, Django, Spring Boot |
+| **Database** | MySQL, PostgreSQL, MongoDB |
+| **Version Control** | Git & GitHub |
+| **Design Tool** | Figma |
+| **Cloud/Hosting** | AWS, Azure, DigitalOcean |
+
+---
+
+## 2️⃣ Database Design
+
+**Database Design** is the process of organizing and structuring data so it can be stored, managed, and retrieved efficiently — the heart of every software application.
+
+### 🔑 Primary Key
+
+A column that **uniquely identifies** each record in a table. No duplicates, no NULLs.
+
+| Student_ID (PK) | Name | Department |
+|---|---|---|
+| 101 | Rob | CSE |
+| 102 | Ahmed | EEE |
+| 103 | Rahim | BBA |
+
+### 🔗 Foreign Key
+
+A column that links one table to another by referencing the primary key of another table.
+
+| Order_ID | Student_ID (FK) |
+|---|---|
+| 5001 | 101 |
+| 5002 | 102 |
+
+### 🧩 Relationship Types
+
+```mermaid
+erDiagram
+    PERSON ||--|| PASSPORT : has
+    TEACHER ||--o{ STUDENT : teaches
+    STUDENT }o--o{ COURSE : "enrolls in"
 ```
 
 | Type | Description | Example |
 |---|---|---|
-| 🎯 **Business Requirements** | Overall business goals and project objectives | Increase online sales by creating an e-commerce platform |
-| 👤 **User Requirements** | What end users need from the system | Users should be able to register, log in, and reset passwords |
-| ⚙️ **Functional Requirements** | What the system must *do* | Product search, order placement, payment processing, report generation |
-| 🛡️ **Non-Functional Requirements** | Quality attributes of the system | Performance, security, reliability, scalability, usability |
-| 💻 **System Requirements** | Technical environment and constraints | OS, database, hardware, network, APIs, software dependencies |
+| **1:1 — One-to-One** | One record in Table A ↔ one record in Table B | One Person → One Passport |
+| **1:N — One-to-Many** | One record in Table A ↔ many records in Table B | One Teacher → Many Students |
+| **M:N — Many-to-Many** | Many records in A ↔ many records in B, via a junction table | Many Students ↔ Many Courses |
+
+### 🗂️ Example: Junction Table
+
+**Students**
+
+| Student_ID | Name |
+|---|---|
+| 101 | Rob |
+| 102 | Ahmed |
+
+**Courses**
+
+| Course_ID | Course Name |
+|---|---|
+| C101 | Database |
+| C102 | Programming |
+
+**Enrollment (Junction Table)**
+
+| Student_ID | Course_ID |
+|---|---|
+| 101 | C101 |
+| 101 | C102 |
+| 102 | C101 |
+
+### ✅ Advantages of Good Database Design
+
+- Organizes data efficiently
+- Reduces data redundancy
+- Improves data integrity and consistency
+- Speeds up data retrieval and processing
+- Enhances database security
+- Makes the system easier to maintain and scale
+- Supports reliable relationships between data
 
 ---
 
-## 2️⃣ Planning
+## 3️⃣ UI / UX Design
 
-After requirements are finalized, the **Project Manager** creates a project plan — estimating the timeline, budget, required resources, and possible risks. Team members are then assigned their specific work.
+UI and UX work together but serve different purposes: **UI** focuses on *appearance*, **UX** focuses on *how users interact* with the application.
+
+```mermaid
+flowchart LR
+    subgraph UI["🎨 UI - User Interface"]
+    U1[Buttons, icons, menus]
+    U2[Colors & typography]
+    U3[Page layouts]
+    U4[Visual consistency]
+    end
+    subgraph UX["🧭 UX - User Experience"]
+    X1[User flows]
+    X2[Navigation]
+    X3[Fewer unnecessary steps]
+    X4[User satisfaction]
+    end
+```
+
+### 🎨 UI (User Interface)
+
+Focuses on look, layout, and presentation.
+
+**Example — Student Management System:**
+- Login page with username and password fields
+- Blue "Login" button
+- Dashboard with cards and navigation menu
+- Student list displayed in a table
+- Add Student form
+
+### 🧭 UX (User Experience)
+
+Focuses on how users *feel* while using the app.
+
+**Example:**
+- Login requires only one click
+- Navigation menu is easy to find
+- Students can be added in under one minute
+- Search quickly finds records
+- Error messages clearly explain problems
+
+### ⚖️ Bad UI vs Good UI
+
+| ❌ Bad UI | ✅ Good UI |
+|---|---|
+| Confusing navigation | Clear navigation |
+| Small or unreadable text | Readable fonts |
+| Too many colors | Consistent colors |
+| Inconsistent button styles | Consistent button styles |
+| Poor spacing | Proper spacing |
+| Slow or cluttered screens | Clean layout |
+| Buttons in wrong places | Easy-to-find buttons |
+
+### 🌟 Importance of UI/UX Design
+
+- Improves user satisfaction
+- Makes applications easier to learn and use
+- Reduces user errors
+- Increases productivity
+- Enhances accessibility
+- Creates a professional appearance
+- Encourages continued use
+
+### 🍔 Real-World Example: Food Delivery App
+
+| UI | UX |
+|---|---|
+| Attractive food images | Easy restaurant search |
+| Green "Order Now" button | Ordering takes only a few steps |
+| Modern fonts | Fast, secure payment |
+| Clean home screen | Real-time order tracking |
+
+---
+
+## 4️⃣ Figma
+
+**Figma** is a cloud-based UI/UX design and prototyping tool that lets designers and developers collaborate in real time.
 
 ```mermaid
 mindmap
-  root((Planning))
-    Project Scope Planning
-    Resource Planning
-    Deadline Planning
-    Cost Planning
-    Risk Planning
-    Communication Planning
+  root((Figma))
+    Frames
+    Components
+    Auto Layout
+    Icons
+    Color Styles
+    Typography
 ```
 
-| Type | Description |
+### 🖼️ Frames
+
+The main container representing a screen or section.
+
+**Example — Student Management System:** Login Screen · Dashboard · Student List · Add Student Page · Settings Page (each in its own Frame)
+
+### 🧱 Components
+
+Reusable design elements — created once, used everywhere.
+
+**Examples:** Login Button, Navigation Bar, Sidebar, Search Box, Student Card, Footer
+
+> **Advantages:** Saves time · Maintains design consistency · Easy to update
+
+### 📐 Auto Layout
+
+Automatically arranges and spaces elements — creates responsive designs that adapt as content changes.
+
+> **Example:** If a button's text changes from "Login" to "Sign In", Auto Layout resizes the button automatically — no manual redesign needed.
+
+### 🔣 Icons
+
+Small graphical symbols for actions or features (Home, Profile, Search, Settings, Delete, Edit, Add).
+
+> **Advantages:** Saves space · Improves usability · Faster navigation · Better visual appeal
+
+### 🎨 Color Styles
+
+| Style | Color |
 |---|---|
-| 🗂️ **Project Scope Planning** | Defines objectives, features, deliverables, and boundaries |
-| 👥 **Resource Planning** | Determines required team members, software, hardware, and other resources |
-| ⏱️ **Deadline Planning** | Creates the project timeline, milestones, and development schedule |
-| 💰 **Cost Planning** | Estimates total cost — development, testing, deployment, and maintenance |
-| ⚠️ **Risk Planning** | Identifies potential risks and prepares mitigation strategies |
-| 💬 **Communication Planning** | Defines how information flows between client, PM, developers, testers, and stakeholders |
+| Primary | 🔵 Blue |
+| Secondary | ⚪ White |
+| Success | 🟢 Green |
+| Warning | 🟠 Orange |
+| Error | 🔴 Red |
+| Background | ⚫ Light Gray |
+
+### ✍️ Typography
+
+| Element | Font Size |
+|---|---|
+| Main Heading | 32px |
+| Subheading | 24px |
+| Body Text | 16px |
+| Button Text | 14px |
+
+**Good typography practices:** readable fonts · consistent sizes · appropriate spacing · limited font families · sufficient color contrast
 
 ---
 
-## 3️⃣ System Design
+## 5️⃣ Wireframing
 
-The design team prepares the overall **system architecture**, **database structure**, **UI**, and **UX**. Technical decisions such as programming languages, frameworks, and development tools are finalized here.
+**Wireframing** is the process of creating a simple visual blueprint of a screen — focused on layout and structure, not colors or graphics.
 
 ```mermaid
 flowchart LR
-    D[System Design] --> D1[Architectural Design]
-    D --> D2[Database Design]
-    D --> D3[User Interface Design]
-    D --> D4[Component Design]
-    D --> D5[Security Design]
+    W1[Low-Fidelity<br/>Boxes & lines] --> W2[Mid-Fidelity<br/>Labels, buttons, forms] --> W3[High-Fidelity<br/>Fonts, icons, colors]
 ```
+
+### 🎯 Purpose of Wireframing
+
+- Visualize the application's structure
+- Plan the layout of each screen
+- Improve communication among designers, developers, and clients
+- Identify design problems early
+- Save development time and cost
+
+### 🧩 Elements of a Wireframe
+
+Header · Navigation Menu · Sidebar · Buttons · Input Fields · Search Box · Tables · Image Placeholders · Footer
+
+### 🎚️ Types of Wireframes
 
 | Type | Description |
 |---|---|
-| 🏗️ **Architectural Design** | Overall software architecture, modules, and their interactions |
-| 🗄️ **Database Design** | Database structure, tables, relationships, and data storage |
-| 🎨 **User Interface Design** | Wireframes, layouts, navigation, and user experience |
-| 🧩 **Component Design** | Breaks the system into modules and defines their functionality |
-| 🔒 **Security Design** | Authentication, authorization, encryption, backups, and other security measures |
+| **Low-Fidelity** | Simple sketch — boxes for images, lines for text, basic buttons |
+| **Mid-Fidelity** | Adds spacing, labels, forms, and navigation (still no final colors) |
+| **High-Fidelity** | Closely resembles the final product — fonts, icons, colors, interactivity |
 
----
+### ✅ Advantages of Wireframing
 
-## 4️⃣ Development
+- Clarifies project requirements
+- Improves team communication
+- Detects usability issues early
+- Reduces redesign costs
+- Speeds up development
+- Helps clients visualize the final product
 
-Developers begin implementing the project according to the design documents. **Frontend**, **backend**, **database**, and **APIs** are developed in parallel, with regular code reviews and version control ensuring quality and collaboration.
+### 📋 Example: Student Management System Wireframes
 
 ```mermaid
 flowchart TD
-    Dev[Development] --> Dv1[Frontend Development]
-    Dev --> Dv2[Backend Development]
-    Dev --> Dv3[Database Development]
-    Dev --> Dv4[API Development & Integration]
-    Dev --> Dv5[Version Control & Code Review]
-    Dev --> Dv6[Unit Testing]
+    L[Login Page<br/>Logo, Username, Password,<br/>Login button, Forgot Password] 
+    D[Dashboard<br/>Sidebar, Top nav,<br/>Statistics, Recent activities]
+    S[Student List<br/>Search box, Student table,<br/>Edit/Delete/Add buttons]
+    A[Add Student<br/>Name, ID, Department,<br/>Email, Submit button]
+
+    L --> D --> S --> A
 ```
-
-| Type | Description |
-|---|---|
-| 🖥️ **Frontend Development** | Develops the user interface (UI) that users interact with |
-| ⚙️ **Backend Development** | Implements business logic, server-side functionality, and APIs |
-| 🗃️ **Database Development** | Creates and manages the database, tables, queries, and relationships |
-| 🔗 **API Development & Integration** | Develops and integrates APIs for cross-system/module communication |
-| 🌿 **Version Control & Code Review** | Uses tools like Git to manage source code and review quality |
-| ✅ **Unit Testing** | Developers test individual functions/modules before handoff to QA |
-
-> 💡 **Tip:** This is the phase where your `git init`, feature branches, and pull requests come to life.
 
 ---
 
-## 5️⃣ Testing
+## 6️⃣ Software Architecture (MVC)
 
-Once development is complete, the **QA team** tests every feature to ensure the software works correctly. Functional, performance, security, and usability testing are all performed, with bugs reported back to developers.
+**Software Architecture** is the high-level structure of a system — how components are organized, how they communicate, and how responsibilities are divided.
+
+### 🏛️ What is MVC?
+
+**MVC (Model–View–Controller)** separates an application into three independent components.
 
 ```mermaid
 flowchart LR
-    T[Testing] --> T1[Unit Testing]
-    T --> T2[Integration Testing]
-    T --> T3[System Testing]
-    T --> T4[Performance Testing]
-    T --> T5[Security Testing]
-    T --> T6[User Acceptance Testing]
-```
-
-| Type | Description |
-|---|---|
-| 🔬 **Unit Testing** | Tests individual functions or modules |
-| 🔄 **Integration Testing** | Verifies different modules/components work together properly |
-| 🧪 **System Testing** | Tests the complete system against all requirements |
-| ⚡ **Performance Testing** | Evaluates speed, responsiveness, scalability, and stability |
-| 🛡️ **Security Testing** | Identifies vulnerabilities and protects against unauthorized access |
-| 👍 **User Acceptance Testing (UAT)** | Client/end users confirm the software meets business needs before go-live |
-
----
-
-## 6️⃣ Deployment
-
-After successful testing and client approval, the software is **deployed to production**. The application is configured, databases are migrated if necessary, and the system becomes available to end users.
-
-```mermaid
-flowchart LR
-    Dp[Deployment] --> Dp1[Production Environment Setup]
-    Dp1 --> Dp2[Application Deployment]
-    Dp2 --> Dp3[Database Migration]
-    Dp3 --> Dp4[System Verification]
-    Dp4 --> Dp5[Go-Live & Monitoring]
-```
-
-| Type | Description |
-|---|---|
-| 🖧 **Production Environment Setup** | Configure the production server, database, and infrastructure |
-| 📦 **Application Deployment** | Upload and install the software on the production server/cloud |
-| 🔁 **Database Migration** | Transfer and configure the database, including tables, data, and settings |
-| ✔️ **System Verification** | Final checks to ensure the application runs correctly in production |
-| 🟢 **Go-Live & Monitoring** | Software goes live; performance is continuously monitored |
-
----
-
-## 7️⃣ Maintenance
-
-Following deployment, the company continuously monitors the application. Bugs are fixed, security updates are applied, performance is improved, and new features are added based on feedback and evolving business needs.
-
-```mermaid
-flowchart TD
-    M[Maintenance] --> M1[Corrective Maintenance]
-    M --> M2[Adaptive Maintenance]
-    M --> M3[Perfective Maintenance]
-    M --> M4[Preventive Maintenance]
-```
-
-| Type | Description |
-|---|---|
-| 🩹 **Corrective Maintenance** | Fixes bugs and errors discovered after release |
-| 🔄 **Adaptive Maintenance** | Updates software for new OS, hardware, or business changes |
-| ✨ **Perfective Maintenance** | Improves performance/usability and adds new features |
-| 🛡️ **Preventive Maintenance** | Refactors code, updates security, prevents future issues |
-
----
-
-## 🔁 The Full Cycle at a Glance
-
-```mermaid
-graph TB
-    subgraph SDLC["Software Development Life Cycle"]
-    direction LR
-    P1[1. Requirement<br/>Analysis] --> P2[2. Planning]
-    P2 --> P3[3. System<br/>Design]
-    P3 --> P4[4. Development]
-    P4 --> P5[5. Testing]
-    P5 --> P6[6. Deployment]
-    P6 --> P7[7. Maintenance]
+    subgraph MVC["MVC Architecture"]
+    M[🗄️ Model<br/>Data & Business Logic]
+    V[🎨 View<br/>User Interface]
+    C[🎮 Controller<br/>Request Handler]
     end
-    P7 -.->|New requirements| P1
+    C <--> M
+    C <--> V
 ```
+
+| Component | Responsibilities | Example (Student Management System) |
+|---|---|---|
+| 🗄️ **Model** | Connects to the database, performs CRUD, validates business rules | Store, update, delete, and retrieve student records |
+| 🎨 **View** | Displays data, shows forms/buttons, receives input | Login page, Dashboard, Student List, Add Student form |
+| 🎮 **Controller** | Receives requests, validates input, calls the Model, returns the View | Handles login requests and returns Dashboard or error |
+
+### 🔁 MVC Workflow
+
+```mermaid
+sequenceDiagram
+    actor User
+    participant View as View (Login Page)
+    participant Controller
+    participant Model
+    participant Database
+
+    User->>View: Enter username & password
+    View->>Controller: Submit login request
+    Controller->>Model: Verify credentials
+    Model->>Database: Query user data
+    Database-->>Model: Return result
+    Model-->>Controller: Validation result
+    Controller-->>View: Return Dashboard or Error
+    View-->>User: Display response
+```
+
+### ✅ Advantages of MVC
+
+- Separates responsibilities clearly
+- Makes code easier to maintain
+- Supports parallel development by different teams
+- Improves code reusability
+- Simplifies testing and debugging
+- Makes applications easier to scale
+
+### 🛒 Example: Online Shopping Website
+
+| Component | Contains |
+|---|---|
+| 🗄️ **Model** | Products, Customers, Orders, Payments |
+| 🎨 **View** | Home page, Product page, Shopping cart, Checkout page |
+| 🎮 **Controller** | Handles login, processes orders, manages payments, updates order status |
 
 ---
 
@@ -237,4 +439,4 @@ Feel free to use, adapt, and share this guide for educational purposes.
 
 ---
 
-<p align="center">Made with ❤️ for developers learning the SDLC</p>
+<p align="center">Made with ❤️ for developers learning project planning & design</p>
